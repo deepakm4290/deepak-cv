@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Deepak Ranjan Mohapatra | AI Database Engineer</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    :root {
+      --primary: #0a1628;
+      --accent: #00d4ff;
+      --green: #22c55e;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: #0f172a;
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* ===== LINKEDIN-STYLE BANNER ===== */
+    .banner {
+      background: linear-gradient(135deg, #0a1628 0%, #0c2340 40%, #0a3a5c 100%);
+      position: relative;
+      overflow: hidden;
+      padding: 30px 20px 50px;
+    }
+
+    .banner::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: 
+        radial-gradient(circle at 70% 30%, rgba(0,212,255,0.15) 0%, transparent 50%),
+        radial-gradient(circle at 20% 80%, rgba(59,130,246,0.1) 0%, transparent 40%);
+      pointer-events: none;
+    }
+
+    .banner-content {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: flex;
+      gap: 30px;
+      align-items: center;
+      position: relative;
+      z-index: 2;
+      flex-wrap: wrap;
+    }
+
+    /* Photo with Open to Work ring */
+    .photo-wrapper {
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .photo {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid #fff;
+      box-shadow: 0 0 0 4px var(--green);
+    }
+
+    .open-to-work {
+      position: absolute;
+      bottom: -8px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--green);
+      color: #0f172a;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 12px;
+      border-radius: 20px;
+      white-space: nowrap;
+      letter-spacing: 0.5px;
+    }
+
+    .banner-text {
+      flex: 1;
+      min-width: 280px;
+    }
+
+    .banner-text h1 {
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      margin-bottom: 4px;
+      color: #fff;
+    }
+
+    .banner-text .role {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .banner-text .tags {
+      font-size: 14px;
+      color: #93c5fd;
+      margin-bottom: 12px;
+    }
+
+    .banner-text .subtitle {
+      font-size: 14px;
+      color: var(--muted);
+      border-left: 3px solid var(--accent);
+      padding-left: 12px;
+      margin-bottom: 16px;
+    }
+
+    .stats {
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .stat {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,0.07);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+    }
+
+    .stat strong {
+      color: var(--accent);
+      font-size: 16px;
+    }
+
+    .logos {
+      display: flex;
+      gap: 16px;
+      margin-top: 18px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .logo-item {
+      background: rgba(255,255,255,0.08);
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #e0f2fe;
+    }
+
+    /* ===== MAIN CONTENT ===== */
+    .container {
+      max-width: 1000px;
+      margin: -30px auto 40px;
+      padding: 0 20px;
+      position: relative;
+      z-index: 3;
+    }
+
+    .card {
+      background: #1e293b;
+      border-radius: 16px;
+      padding: 28px 32px;
+      margin-bottom: 20px;
+      border: 1px solid #334155;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    }
+
+    h2 {
+      font-size: 18px;
+      color: var(--accent);
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid #334155;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .summary {
+      font-size: 15px;
+      color: #cbd5e1;
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 10px;
+    }
+
+    .skill {
+      background: #0f172a;
+      padding: 9px 14px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      border-left: 3px solid var(--accent);
+      color: #e2e8f0;
+    }
+
+    .job {
+      margin-bottom: 28px;
+    }
+
+    .job:last-child { margin-bottom: 0; }
+
+    .job-header {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .job-title {
+      font-weight: 700;
+      font-size: 16px;
+      color: #f1f5f9;
+    }
+
+    .job-company {
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .job-date {
+      color: var(--muted);
+      font-size: 13.5px;
+    }
+
+    .job ul {
+      margin-top: 10px;
+      padding-left: 18px;
+    }
+
+    .job li {
+      margin-bottom: 7px;
+      color: #cbd5e1;
+      font-size: 14.5px;
+    }
+
+    .projects {
+      margin-top: 14px;
+      background: #0f172a;
+      padding: 14px 18px;
+      border-radius: 10px;
+      border: 1px solid #334155;
+    }
+
+    .projects h4 {
+      font-size: 14px;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .achievements ul, .certs ul {
+      padding-left: 18px;
+    }
+
+    .achievements li, .certs li {
+      margin-bottom: 8px;
+      color: #cbd5e1;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .contact-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-top: 12px;
+      font-size: 14px;
+    }
+
+    .contact-bar a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .contact-bar a:hover { text-decoration: underline; }
+
+    footer {
+      text-align: center;
+      padding: 30px 20px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    @media (max-width: 700px) {
+      .banner-content { flex-direction: column; text-align: center; }
+      .stats { justify-content: center; }
+      .logos { justify-content: center; }
+      .two-col { grid-template-columns: 1fr; }
+      .job-header { flex-direction: column; }
+      .banner-text h1 { font-size: 26px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- LINKEDIN-STYLE BANNER -->
+  <div class="banner">
+    <div class="banner-content">
+      <div class="photo-wrapper">
+        <img src="profile.jpg" alt="Deepak Ranjan Mohapatra" class="photo"
+             onerror="this.src='https://ui-avatars.com/api/?name=Deepak+Mohapatra&background=0a1628&color=00d4ff&size=150'">
+        <div class="open-to-work">#OPENTOWORK</div>
+      </div>
+
+      <div class="banner-text">
+        <h1>DEEPAK RANJAN MOHAPATRA</h1>
+        <div class="role">AI DATABASE ENGINEER</div>
+        <div class="tags">Oracle • PostgreSQL • GaussDB • AWS • N8N</div>
+        <div class="subtitle">Building AI-Powered Database Platforms for Enterprise & Government Systems</div>
+
+        <div class="stats">
+          <div class="stat">
+            <i class="fas fa-chart-line" style="color:var(--accent)"></i>
+            <div><strong>40%</strong> Performance Improvement</div>
+          </div>
+          <div class="stat">
+            <i class="fas fa-cogs" style="color:var(--accent)"></i>
+            <div><strong>50%</strong> Reduction in Manual Effort</div>
+          </div>
+        </div>
+
+        <div class="logos">
+          <span class="logo-item">ORACLE</span>
+          <span class="logo-item">PostgreSQL</span>
+          <span class="logo-item">GaussDB</span>
+          <span class="logo-item">AWS</span>
+          <span class="logo-item">n8n</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+
+    <!-- CONTACT -->
+    <div class="card" style="padding:18px 28px;">
+      <div class="contact-bar">
+        <span><i class="fas fa-phone"></i> +966 576 880 333</span>
+        <span><i class="fas fa-envelope"></i> <a href="mailto:deepak33025@gmail.com">deepak33025@gmail.com</a></span>
+        <span><i class="fas fa-map-marker-alt"></i> Riyadh, Saudi Arabia</span>
+        <span><i class="fab fa-linkedin"></i> <a href="https://www.linkedin.com/in/deepak-ranjan-mohapatra-104439b1/" target="_blank">LinkedIn Profile</a></span>
+      </div>
+    </div>
+
+    <!-- SUMMARY -->
+    <div class="card">
+      <h2><i class="fas fa-user-tie"></i> Professional Summary</h2>
+      <p class="summary">
+        Senior Database Engineer with 12+ years designing, tuning, and safeguarding mission-critical database platforms across Oracle, PostgreSQL, Huawei GaussDB, MySQL, MongoDB, and Redis in telecom, enterprise, and Saudi government environments. Rare hybrid profile combining deep multi-platform DBA expertise (RAC, Data Guard, RMAN, AWR/ASH tuning, HA/DR) with hands-on AI automation engineering — building agentic N8N workflows, pgvector semantic search pipelines, and Claude/OpenAI-integrated database health monitors. OCP-certified with a track record of 99.99% uptime, 40% query performance gains, 25% infrastructure cost reduction, and 50% reduction in manual DBA effort through automation. Seeking a Senior AI Database Architect / DataOps Engineer role driving next-generation, AI-augmented data platforms aligned with Vision 2030.
+      </p>
+    </div>
+
+    <!-- SKILLS -->
+    <div class="card">
+      <h2><i class="fas fa-laptop-code"></i> Core Technical Skills</h2>
+      <div class="skills-grid">
+        <div class="skill">Oracle Database 11g–19c (OCP)</div>
+        <div class="skill">PostgreSQL Administration & Tuning</div>
+        <div class="skill">Huawei GaussDB (Enterprise)</div>
+        <div class="skill">Oracle RAC, Data Guard, ASM</div>
+        <div class="skill">RMAN, Data Pump, PITR</div>
+        <div class="skill">pgvector & Semantic Vector Search</div>
+        <div class="skill">N8N AI Agent Automation</div>
+        <div class="skill">Claude / OpenAI API Integration</div>
+        <div class="skill">AWS RDS, EC2, S3, CloudWatch, IAM</div>
+        <div class="skill">Docker & Kubernetes</div>
+        <div class="skill">CI/CD (Jenkins, Git)</div>
+        <div class="skill">Shell & Python Scripting</div>
+        <div class="skill">Performance Tuning (AWR/ASH)</div>
+        <div class="skill">HA/DR Architecture</div>
+        <div class="skill">DevOps & Automation</div>
+        <div class="skill">DB Security & Compliance</div>
+      </div>
+    </div>
+
+    <!-- EXPERIENCE -->
+    <div class="card">
+      <h2><i class="fas fa-briefcase"></i> Professional Experience</h2>
+
+      <div class="job">
+        <div class="job-header">
+          <div>
+            <div class="job-title">Senior Database Administrator & AI Automation Engineer</div>
+            <div class="job-company">Huawei Technologies Co. Ltd. | Riyadh, Saudi Arabia</div>
+          </div>
+          <div class="job-date">Jan 2022 – Present</div>
+        </div>
+        <ul>
+          <li><strong>AI-Powered DB Automation:</strong> Pioneered agentic database automation with N8N + Claude API — automated cross-platform health reports (Oracle, PostgreSQL, GaussDB), eliminating 3+ hours of daily manual work.</li>
+          <li><strong>Multi-Platform Administration:</strong> Manage Oracle 11g–19c, PostgreSQL, Huawei GaussDB, Redis & MySQL for mission-critical government & telecom systems (24/7 uptime).</li>
+          <li><strong>Vector Search:</strong> Implemented pgvector on PostgreSQL for semantic/RAG use cases.</li>
+          <li><strong>Cloud Migration:</strong> Led Oracle → AWS RDS migrations (Multi-AZ, automated backups, CloudWatch) — 25% cost reduction, 99.99% availability.</li>
+          <li><strong>DevOps Integration:</strong> Embedded DB health checks into Jenkins/Git CI/CD pipelines.</li>
+          <li><strong>Automation:</strong> Shell + Python scripts reduced manual DBA effort by 50%.</li>
+          <li><strong>Compliance:</strong> Enforced MOI cybersecurity standards across government infrastructures.</li>
+        </ul>
+
+        <div class="projects">
+          <h4>Key Projects</h4>
+          <ul>
+            <li><strong>AI Multi-DB Health Monitor</strong> — N8N + Claude AI for proactive alerts across Oracle/PostgreSQL/GaussDB</li>
+            <li><strong>AWS RDS Migration</strong> — 25% cost cut, 99.99% availability</li>
+            <li><strong>PostgreSQL Auto-Healing Cluster</strong> — zero unplanned outages for 18+ months</li>
+            <li><strong>Oracle 19c RAC + Active Data Guard</strong> — 99.99% uptime + 40% faster queries</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="job">
+        <div class="job-header">
+          <div>
+            <div class="job-title">Senior Project Lead – Database & Data Architecture</div>
+            <div class="job-company">Huawei Technologies India Pvt. Ltd. | India</div>
+          </div>
+          <div class="job-date">Aug 2016 – Jan 2022</div>
+        </div>
+        <ul>
+          <li>Designed enterprise data models & architectures for high-volume analytics and reporting systems.</li>
+          <li>Managed ETL pipelines, data lineage, governance, and warehouse operations.</li>
+          <li>Performed RMAN/Data Pump cloning, refresh, and zero-downtime schema migrations.</li>
+        </ul>
+      </div>
+
+      <div class="job">
+        <div class="job-header">
+          <div>
+            <div class="job-title">Database Administrator</div>
+            <div class="job-company">Reliance Industries Limited | India</div>
+          </div>
+          <div class="job-date">Oct 2014 – Aug 2016</div>
+        </div>
+        <ul>
+          <li>Installed & configured Oracle 11g/12c including 2-node RAC clusters.</li>
+          <li>RMAN backups, cloning, patching, AWR/Statspack performance tuning.</li>
+        </ul>
+      </div>
+
+      <div class="job">
+        <div class="job-header">
+          <div>
+            <div class="job-title">Database Associate</div>
+            <div class="job-company">Clover Infotech Pvt. Ltd. | India</div>
+          </div>
+          <div class="job-date">Jan 2014 – Oct 2014</div>
+        </div>
+        <ul>
+          <li>Daily monitoring, log management, standby synchronization, and Data Pump backups.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ACHIEVEMENTS -->
+    <div class="card achievements">
+      <h2><i class="fas fa-trophy"></i> Key Achievements</h2>
+      <ul>
+        <li><strong>40% Performance Improvement</strong> via advanced AWR/ASH tuning across Oracle & PostgreSQL.</li>
+        <li><strong>50% Reduction in Manual Effort</strong> through Shell, Python & N8N AI automation.</li>
+        <li><strong>Zero Major Outages (18+ months)</strong> with self-healing auto-failover platform.</li>
+        <li><strong>100% MOI Cybersecurity Compliance</strong> on Saudi government projects.</li>
+        <li><strong>25% Cost Reduction</strong> by leading critical AWS RDS migrations.</li>
+        <li><strong>Rare GaussDB + AI Expertise</strong> — one of few engineers in Saudi combining Huawei GaussDB with N8N/pgvector/Claude.</li>
+      </ul>
+    </div>
+
+    <!-- CERTS + EDUCATION -->
+    <div class="two-col">
+      <div class="card certs">
+        <h2><i class="fas fa-certificate"></i> Certifications</h2>
+        <ul>
+          <li>Oracle Certified Professional (OCP)</li>
+          <li>AWS Cloud Practitioner</li>
+          <li>PostgreSQL DBA – Advanced</li>
+          <li>N8N Automation (In Progress)</li>
+          <li>AWS ML Specialty (Planned 2025)</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2><i class="fas fa-graduation-cap"></i> Education</h2>
+        <p style="color:#cbd5e1; margin-bottom:12px;">
+          <strong>B.Tech – Electronics & Communication</strong><br>
+          Biju Patnaik University of Technology, Odisha<br>
+          2006 – 2010
+        </p>
+        <h2 style="margin-top:16px;"><i class="fas fa-language"></i> Languages</h2>
+        <p style="color:#cbd5e1;">English (Professional) | Hindi (Native) | Arabic (Basic)</p>
+      </div>
+    </div>
+
+  </div>
+
+  <footer>
+    Oracle DBA • PostgreSQL • GaussDB • pgvector • N8N • AWS • AI Database Engineer • Vision 2030 • Riyadh
+  </footer>
+
+</body>
+</html>
